@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Be Vietnam Pro', 'Poppins', system-ui, sans-serif;
+    background-color: #faf8fc;
+    color: #231b2e;
+    overflow-x: hidden;
+  }
+}
+
+/* Blendy-inspired soft floating cards & buttons */
+.aura-card {
+  @apply bg-white rounded-3xl border border-[#ECE4F6] shadow-[0_8px_28px_rgba(60,40,80,0.06)] hover:shadow-[0_14px_36px_rgba(60,40,80,0.1)] transition-all duration-300;
+}
+
+.aura-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#231B2E] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(35,27,46,0.18)] hover:bg-[#8E6BBF] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.aura-btn-amber {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#C2B0DC] px-5 py-2.5 text-sm font-bold text-[#231B2E] shadow-[0_6px_18px_rgba(142,107,191,0.22)] hover:bg-[#F2AFC0] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.aura-input {
+  @apply w-full rounded-2xl border border-[#E4D8F2] bg-white px-4 py-2.5 text-sm text-[#231B2E] placeholder:text-[#9A8EAD] focus:border-[#9B7AC4] focus:outline-none focus:ring-4 focus:ring-[#C2B0DC]/30 transition;
+}
+
+/* Blendy Hero exact CSS */
+.blendy-hero-root {
+  --u: 1px;
+  --fy: 0px;
+  --n: clamp(0.5px, min(100vw / 1440, 100vh / 900), 1.3px);
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  color: #ffffff;
+  font-family: 'Poppins', 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.blendy-hero-root.is-mobile {
+  --n: 1px;
+}
+
+.blendy-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  z-index: 0;
+  will-change: clip-path;
+}
+
+.blendy-slide.is-visible {
+  visibility: visible;
+}
+
+.blendy-frame {
+  position: absolute;
+  width: calc(1440 * var(--u));
+  height: calc(900 * var(--u));
+  left: calc(50% - 720 * var(--u));
+  top: calc(50% - 450 * var(--u) + var(--fy));
+}
+
+.blendy-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.blendy-layer-word { z-index: 1; }
+.blendy-layer-shadow { z-index: 2; }
+.blendy-layer-bottle { z-index: 3; }
+.blendy-layer-fruit { z-index: 4; }
+.blendy-layer-corner { z-index: 5; filter: blur(calc(9 * var(--u))); }
+
+.blendy-word {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Poppins', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+  margin: 0;
+}
+
+.blendy-floor-shadow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(60, 40, 80, 0.22), transparent);
+  filter: blur(calc(4 * var(--u)));
+}
+
+.blendy-sprite-outer {
+  position: absolute;
+}
+.blendy-sprite-outer.is-mirrored {
+  transform: scaleX(-1);
+}
+.blendy-sprite-inner {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+}
+
+.blendy-fruit-bob {
+  animation: blendyFruitBob var(--bob-dur, 4s) ease-in-out var(--bob-delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes blendyFruitBob {
+  from {
+    transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--rot, 0deg) - 3deg));
+  }
+  to {
+    transform: translateY(calc(7 * var(--u))) rotate(calc(var(--rot, 0deg) + 3deg));
+  }
+}
+
+.blendy-ui-text {
+  text-shadow: 0 1px 6px rgba(90, 70, 40, 0.18);
+}
+
+.blendy-tab-underline {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 2 * var(--n));
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 1px 6px rgba(90, 70, 40, 0.18);
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.blendy-tab-underline.is-animated {
+  transition:
+    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.blendy-hero-root.is-opening .blendy-ui-reveal {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blendy-fruit-bob {
+    animation: none !important;
+    transform: rotate(var(--rot, 0deg));
+  }
+  .blendy-tab-underline,
+  .blendy-tab-underline.is-animated {
+    transition: none !important;
+  }
+  .blendy-hero-root.is-opening .blendy-ui-reveal {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Custom subtle pastel scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f4effa;
+}
+::-webkit-scrollbar-thumb {
+  background: #c2b0dc;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9b7ac4;
+}
